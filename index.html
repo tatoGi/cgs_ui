@@ -89,14 +89,6 @@
             <a class="navbar-item" href="#">
               <i class="fas fa-user-circle"></i> პროფილი
             </a>
-            <a class="navbar-item" href="#">
-              <i class="fas fa-exchange-alt"></i> წაშლა/ცვლილების მოთხოვნა
-              <span
-                class="tag is-info is-light is-rounded ml-2"
-                style="font-size: 0.7rem"
-                >ახალი</span
-              >
-            </a>
             <hr class="navbar-divider" />
             <a class="navbar-item has-text-danger" href="login.html">
               <i class="fas fa-sign-out-alt"></i> გასვლა
@@ -150,6 +142,15 @@
         </div>
         <a href="users.html" class="sidebar-link">
           <i class="fas fa-users-cog"></i> <span>მომხმარებლის მართვა</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i class="fas fa-exchange-alt"></i>
+          <span>წაშლა/ცვლილების<br />მოთხოვნა</span>
+          <span
+            class="tag is-info is-light is-rounded ml-2"
+            style="font-size: 0.7rem"
+            >ახალი</span
+          >
         </a>
         <div class="has-dropdown">
           <a href="#" class="sidebar-link dropdown-trigger">
@@ -673,70 +674,79 @@
               <div class="modal-section-card">
                 <h3 class="info-grid-title">
                   <i class="fas fa-info-circle"></i> სესხის შესახებ ინფორმაცია
+                  <button class="edit-section-btn">
+                    <i class="fas fa-edit"></i>
+                  </button>
                   <i class="fas fa-chevron-down collapse-chevron"></i>
                 </h3>
                 <div class="card-content-wrapper">
                   <table class="info-table">
                     <tr>
                       <td>ბანკი</td>
-                      <td>პროკრედიტ ბანკი</td>
+                      <td>
+                        <span class="static-value">პროკრედიტ ბანკი</span>
+                        <span class="input-value"
+                          ><input type="text" value="პროკრედიტ ბანკი"
+                        /></span>
+                      </td>
                     </tr>
                     <tr>
                       <td>კომპონენტი</td>
-                      <td>შეღავათიანი აგროკრედიტი</td>
+                      <td>
+                        <span class="static-value"
+                          >შეღავათიანი აგროკრედიტი</span
+                        >
+                        <span class="input-value"
+                          ><input type="text" value="შეღავათიანი აგროკრედიტი"
+                        /></span>
+                      </td>
                     </tr>
                     <tr>
                       <td>სტატუსი</td>
                       <td>
-                        <span class="tag is-warning is-light"
-                          >სესხის ჩახსნა</span
+                        <span class="static-value"
+                          ><span class="tag is-warning is-light"
+                            >სესხის ჩახსნა</span
+                          ></span
                         >
+                        <span class="input-value">
+                          <select>
+                            <option>სესხის ჩახსნა</option>
+                            <option>აქტიური</option>
+                          </select>
+                        </span>
                       </td>
                     </tr>
                     <tr>
                       <td>სესხის აიდი</td>
-                      <td id="modalLoanIdVal">83.852</td>
-                    </tr>
-                    <tr>
-                      <td>მუნიციპალიტეტი</td>
-                      <td>სამტრედია</td>
-                    </tr>
-                    <tr>
-                      <td>რეგიონი</td>
-                      <td>იმერეთი</td>
-                    </tr>
-                    <tr>
-                      <td>სუბსიდირების პროგრამა</td>
-                      <td>მსოფლიო ბანკის დაფინანსება</td>
-                    </tr>
-                    <tr>
-                      <td>მიზნობრიობა</td>
-                      <td>ძირითადი საშუალება</td>
+                      <td>
+                        <span class="static-value" id="modalLoanIdVal"
+                          >83.852</span
+                        >
+                        <span class="input-value"
+                          ><input type="text" value="83.852"
+                        /></span>
+                      </td>
                     </tr>
                     <tr>
                       <td>დამტკიცებული თანხა</td>
-                      <td class="has-text-weight-bold">110,000.00 GEL</td>
-                    </tr>
-                    <tr>
-                      <td>გარანტია</td>
-                      <td>66,000.00 (60.00%)</td>
-                    </tr>
-                    <tr>
-                      <td>საპროცენტო განაკვეთი</td>
-                      <td>14.80%</td>
-                    </tr>
-                    <tr>
-                      <td>დასაქმებულთა რ-ბა</td>
-                      <td>14</td>
+                      <td>
+                        <span class="static-value has-text-weight-bold"
+                          >110,000.00 GEL</span
+                        >
+                        <span class="input-value"
+                          ><input type="text" value="110,000.00 GEL"
+                        /></span>
+                      </td>
                     </tr>
                   </table>
-                  <div class="mt-4">
-                    <p class="is-size-7 has-text-grey-light mb-1">
-                      მიზნობრიობა დეტალურად
-                    </p>
-                    <p class="is-size-7 has-text-grey">
-                      კლიენტის საქმიანობას წარმოადგენს დასაწყობება და შენახვა...
-                    </p>
+                  <div class="section-edit-actions">
+                    <button class="button is-small is-light cancel-edit">
+                      გაუქმება
+                    </button>
+                    <button class="button is-small is-primary save-edit">
+                      შენახვა
+                    </button>
                   </div>
                 </div>
               </div>
@@ -747,35 +757,51 @@
               <div class="modal-section-card">
                 <h3 class="info-grid-title">
                   <i class="fas fa-user-tie"></i> მსესხებელი
+                  <button class="edit-section-btn">
+                    <i class="fas fa-edit"></i>
+                  </button>
                   <i class="fas fa-chevron-down collapse-chevron"></i>
                 </h3>
                 <div class="card-content-wrapper">
                   <table class="info-table">
                     <tr>
                       <td>პ/ნ ან ს/კ</td>
-                      <td>238757074</td>
+                      <td>
+                        <span class="static-value">238757074</span>
+                        <span class="input-value"
+                          ><input type="text" value="238757074"
+                        /></span>
+                      </td>
                     </tr>
                     <tr>
                       <td>სრული სახელი</td>
-                      <td class="has-text-weight-bold">შპს ლუქსი</td>
+                      <td>
+                        <span class="static-value has-text-weight-bold"
+                          >შპს ლუქსი</span
+                        >
+                        <span class="input-value"
+                          ><input type="text" value="შპს ლუქსი"
+                        /></span>
+                      </td>
                     </tr>
                     <tr>
                       <td>ტელეფონი</td>
-                      <td>593738173</td>
-                    </tr>
-                    <tr>
-                      <td>ელ-ფოსტა</td>
-                      <td>samtlux@yahoo.com</td>
-                    </tr>
-                    <tr>
-                      <td>ბრუნვის კატეგორია</td>
-                      <td>III კატეგორია</td>
-                    </tr>
-                    <tr>
-                      <td>იურ. მისამართი</td>
-                      <td>საქართველო, ქ. სამტრედია, თამარ მეფის ქ., N17</td>
+                      <td>
+                        <span class="static-value">593738173</span>
+                        <span class="input-value"
+                          ><input type="text" value="593738173"
+                        /></span>
+                      </td>
                     </tr>
                   </table>
+                  <div class="section-edit-actions">
+                    <button class="button is-small is-light cancel-edit">
+                      გაუქმება
+                    </button>
+                    <button class="button is-small is-primary save-edit">
+                      შენახვა
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -1021,11 +1047,47 @@
           }
         });
 
-        // Modal Collapsibles
+        // Modal Collapsibles & Editing
         document.querySelectorAll(".info-grid-title").forEach((header) => {
-          header.addEventListener("click", () => {
+          header.addEventListener("click", (e) => {
+            if (e.target.closest(".edit-section-btn")) return;
             const card = header.closest(".modal-section-card");
             card.classList.toggle("is-collapsed");
+          });
+        });
+
+        document.querySelectorAll(".edit-section-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const card = btn.closest(".modal-section-card");
+            card.classList.add("is-editing");
+            card.classList.remove("is-collapsed");
+          });
+        });
+
+        document.querySelectorAll(".cancel-edit").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const card = btn.closest(".modal-section-card");
+            card.classList.remove("is-editing");
+          });
+        });
+
+        document.querySelectorAll(".save-edit").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const card = btn.closest(".modal-section-card");
+            card.querySelectorAll(".input-value").forEach((container) => {
+              const input = container.querySelector("input, select, textarea");
+              const staticSpan = container.previousElementSibling;
+              if (input && staticSpan) {
+                if (input.tagName === "SELECT") {
+                  staticSpan.innerText =
+                    input.options[input.selectedIndex].text;
+                } else {
+                  staticSpan.innerText = input.value;
+                }
+              }
+            });
+            card.classList.remove("is-editing");
           });
         });
 

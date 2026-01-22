@@ -220,7 +220,8 @@ body.sidebar-collapsed .sidebar-link .tag {
     border-radius: 12px;
     margin: 0.2rem 1rem;
     transition: all 0.2s;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.3;
     text-decoration: none;
 }
 
@@ -744,10 +745,59 @@ body.sidebar-collapsed .main-content {
 }
 
 .info-grid-title .collapse-chevron {
-    margin-left: auto;
     transition: transform 0.3s;
     font-size: 0.8rem;
     color: #adb5bd;
+}
+
+.edit-section-btn {
+    margin-left: auto;
+    margin-right: 15px;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    background: rgba(72, 95, 199, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+}
+
+.edit-section-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.section-edit-actions {
+    display: none;
+    gap: 8px;
+    margin-top: 15px;
+    justify-content: flex-end;
+}
+
+.modal-section-card.is-editing .section-edit-actions {
+    display: flex;
+}
+
+.modal-section-card.is-editing .static-value {
+    display: none;
+}
+
+.modal-section-card.is-editing .input-value {
+    display: block;
+}
+
+.input-value {
+    display: none;
+}
+
+.input-value input, .input-value select, .input-value textarea {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    font-size: 0.85rem;
 }
 
 .modal-section-card.is-collapsed .collapse-chevron {
