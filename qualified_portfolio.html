@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>კვალიფიციური პორტფელი - CGS Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .action-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-add-portfolio {
+        background: var(--primary-gradient) !important;
+        color: white !important;
+        border: none !important;
+        font-weight: 700 !important;
+        border-radius: 10px !important;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+      }
+
+      .btn-add-portfolio:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+      }
+
+      .amount-value {
+        font-weight: 700;
+        color: #2d3436;
+      }
+
+      .share-badge {
+        background: #f1f3f5;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      .breadcrumb-custom {
+        font-size: 0.9rem;
+        color: #adb5bd;
+        margin-bottom: 1rem;
+        font-weight: 500;
+      }
+
+      .breadcrumb-custom span {
+        color: #495057;
+        font-weight: 700;
+      }
+
+      .table-total-row {
+        background: #f8f9fa !important;
+        font-weight: 800 !important;
+      }
+
+      .table-total-label {
+        color: #adb5bd;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+      }
+
+      /* Modal Custom Styles */
+      .modal-card {
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .modal-card-head {
+        background: white;
+        border-bottom: 1px solid #f1f3f5;
+        padding: 1.5rem;
+      }
+
+      .modal-card-title {
+        font-weight: 700;
+        color: #1a1b1e;
+      }
+
+      .modal-card-body {
+        padding: 2rem;
+      }
+
+      .modal-card-foot {
+        background: white;
+        border-top: 1px solid #f1f3f5;
+        justify-content: flex-end;
+        padding: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <button class="sidebar-toggle" id="toggleSidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a class="navbar-item" href="index.html">
+          <img src="assets/logo/logo.png" alt="CGS Logo" />
+        </a>
+
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          data-target="sidebarMain"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div class="search-container is-hidden-touch">
+        <div class="panel-block search-panel-block">
+          <p class="control has-icons-left">
+            <input
+              class="input search-input"
+              type="text"
+              placeholder="ძებნა..."
+            />
+            <span class="icon is-left">
+              <i class="fas fa-search"></i>
+            </span>
+          </p>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebarMain">
+      <div class="sidebar-user">
+        <div class="user-avatar">T</div>
+        <div class="user-info">
+          <span class="user-name">Tato G.</span>
+          <span class="user-role">ადმინისტრატორი</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="index.html" class="sidebar-link">
+          <i class="fas fa-home"></i> <span>მთავარი</span>
+        </a>
+        <a href="reporting.html" class="sidebar-link">
+          <i class="fas fa-chart-bar"></i> <span>რეპორტინგი</span>
+        </a>
+        <div class="has-dropdown">
+          <a href="#" class="sidebar-link dropdown-trigger">
+            <i class="fas fa-wallet"></i> <span>ფინანსები</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+          </a>
+          <ul class="sidebar-dropdown">
+            <li>
+              <a href="guarantee_fee.html" class="submenu-link"
+                >გარანტიის საკომისიო</a
+              >
+            </li>
+            <li><a href="#" class="submenu-link">გადასარიცხი გარანტია</a></li>
+            <li><a href="#" class="submenu-link">მისაღები გარანტია</a></li>
+            <li>
+              <a href="accrued_interest.html" class="submenu-link"
+                >დარიცხული სარგებელი</a
+              >
+            </li>
+            <li>
+              <a href="common_funds.html" class="submenu-link"
+                >საერთო სახსრები</a
+              >
+            </li>
+          </ul>
+        </div>
+        <a href="users.html" class="sidebar-link">
+          <i class="fas fa-users-cog"></i> <span>მომხმარებლის მართვა</span>
+        </a>
+        <div class="has-dropdown is-active">
+          <a href="#" class="sidebar-link dropdown-trigger">
+            <i class="fas fa-ellipsis-h"></i> <span>სხვა</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+          </a>
+          <ul class="sidebar-dropdown">
+            <li>
+              <a href="refinancing_rates.html" class="submenu-link"
+                >რეფინანსირების განაკვეთი</a
+              >
+            </li>
+            <li>
+              <a
+                href="qualified_portfolio.html"
+                class="submenu-link"
+                style="color: var(--primary-color); font-weight: 700"
+                >კვალიფიციური პორტფელი</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="container is-fluid">
+        <div class="breadcrumb-custom">
+          სხვა > <span>კვალიფიციური პორტფელი</span>
+        </div>
+
+        <div class="action-header">
+          <h1 class="title is-4">კვალიფიციური პორტფელი</h1>
+          <button class="button btn-add-portfolio" id="addPortfolioBtn">
+            <i class="fas fa-plus mr-2"></i> დამატება
+          </button>
+        </div>
+
+        <div class="table-container-card">
+          <div class="table-scroll-wrapper">
+            <table class="table is-fullwidth custom-table">
+              <thead>
+                <tr>
+                  <th>ბანკი</th>
+                  <th>კვალიფიციური პორტფელი</th>
+                  <th>ბანკის წილი</th>
+                  <th>საგარანტიო თანხა</th>
+                  <th class="has-text-right">მოქმედება</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="has-text-weight-semibold">თიბისი ბანკი</td>
+                  <td><span class="amount-value">3,612,326,426.00 ₾</span></td>
+                  <td><span class="share-badge">33.70%</span></td>
+                  <td>
+                    <span class="has-text-info has-text-weight-bold"
+                      >101,091,325.24 ₾</span
+                    >
+                  </td>
+                  <td class="has-text-right">
+                    <div class="buttons is-right">
+                      <button
+                        class="button is-small is-warning is-light"
+                        title="რედაქტირება"
+                      >
+                        <i class="fas fa-pencil-alt"></i>
+                      </button>
+                      <button
+                        class="button is-small is-danger is-light"
+                        title="წაშლა"
+                      >
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="has-text-weight-semibold">საქართველოს ბანკი</td>
+                  <td><span class="amount-value">3,239,582,896.00 ₾</span></td>
+                  <td><span class="share-badge">30.22%</span></td>
+                  <td>
+                    <span class="has-text-info has-text-weight-bold"
+                      >90,660,059.36 ₾</span
+                    >
+                  </td>
+                  <td class="has-text-right">
+                    <div class="buttons is-right">
+                      <button class="button is-small is-warning is-light">
+                        <i class="fas fa-pencil-alt"></i>
+                      </button>
+                      <button class="button is-small is-danger is-light">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="has-text-weight-semibold">პროკრედიტ ბანკი</td>
+                  <td><span class="amount-value">963,072,000.00 ₾</span></td>
+                  <td><span class="share-badge">8.98%</span></td>
+                  <td>
+                    <span class="has-text-info has-text-weight-bold"
+                      >26,951,668.62 ₾</span
+                    >
+                  </td>
+                  <td class="has-text-right">
+                    <div class="buttons is-right">
+                      <button class="button is-small is-warning is-light">
+                        <i class="fas fa-pencil-alt"></i>
+                      </button>
+                      <button class="button is-small is-danger is-light">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="has-text-weight-semibold">ბაზის ბანკი</td>
+                  <td><span class="amount-value">700,000,000.00 ₾</span></td>
+                  <td><span class="share-badge">6.53%</span></td>
+                  <td>
+                    <span class="has-text-info has-text-weight-bold"
+                      >19,589,571.74 ₾</span
+                    >
+                  </td>
+                  <td class="has-text-right">
+                    <div class="buttons is-right">
+                      <button class="button is-small is-warning is-light">
+                        <i class="fas fa-pencil-alt"></i>
+                      </button>
+                      <button class="button is-small is-danger is-light">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="has-text-weight-semibold">ბანკი ქართუ</td>
+                  <td><span class="amount-value">450,780,989.24 ₾</span></td>
+                  <td><span class="share-badge">4.21%</span></td>
+                  <td>
+                    <span class="has-text-info has-text-weight-bold"
+                      >12,615,152.18 ₾</span
+                    >
+                  </td>
+                  <td class="has-text-right">
+                    <div class="buttons is-right">
+                      <button class="button is-small is-warning is-light">
+                        <i class="fas fa-pencil-alt"></i>
+                      </button>
+                      <button class="button is-small is-danger is-light">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="table-total-row">
+                  <td class="has-text-right">
+                    <span class="table-total-label">ჯამი:</span>
+                  </td>
+                  <td>10,719,989,328.24 ₾</td>
+                  <td>100.00%</td>
+                  <td class="has-text-info">299,999,999.98 ₾</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="portfolioModal">
+      <div class="modal-background"></div>
+      <div class="modal-card">
+        <header class="modal-card-head">
+          <p class="modal-card-title">პორტფელის მართვა</p>
+          <button class="delete" aria-label="close" id="closeModal"></button>
+        </header>
+        <section class="modal-card-body">
+          <div class="columns is-multiline">
+            <div class="column is-12">
+              <div class="field">
+                <label class="label">ბანკი</label>
+                <div class="control has-icons-left">
+                  <div class="select is-fullwidth">
+                    <select>
+                      <option value="">აირჩიეთ ბანკი</option>
+                      <option value="1">საქართველოს ბანკი</option>
+                      <option value="10">თიბისი ბანკი</option>
+                      <option value="22">კრედო ბანკი</option>
+                    </select>
+                  </div>
+                  <span class="icon is-left">
+                    <i class="fas fa-university"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="column is-12">
+              <div class="field">
+                <label class="label">კვალიფიციური პორტფელი</label>
+                <div class="control has-icons-left">
+                  <input class="input" type="number" placeholder="თანხა" />
+                  <span class="icon is-left">
+                    <i class="fas fa-money-bill-wave"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="column is-12">
+              <div class="field">
+                <label class="label">ბანკის წილი (%)</label>
+                <div class="control has-icons-left">
+                  <input
+                    class="input"
+                    type="number"
+                    step="0.01"
+                    placeholder="მაგ: 33.70"
+                  />
+                  <span class="icon is-left">
+                    <i class="fas fa-percent"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="column is-12">
+              <div class="field">
+                <label class="label">საგარანტიო თანხა</label>
+                <div class="control has-icons-left">
+                  <input class="input" type="number" placeholder="თანხა" />
+                  <span class="icon is-left">
+                    <i class="fas fa-shield-alt"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <button class="button" id="cancelModal">დახურვა</button>
+          <button class="button is-success">შენახვა</button>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggleSidebar = document.getElementById("toggleSidebar");
+        const body = document.body;
+
+        toggleSidebar.addEventListener("click", () => {
+          if (window.innerWidth <= 1024) {
+            body.classList.toggle("sidebar-open");
+          } else {
+            body.classList.toggle("sidebar-collapsed");
+          }
+        });
+
+        // Burger menu toggle
+        const $navbarBurgers = Array.prototype.slice.call(
+          document.querySelectorAll(".navbar-burger"),
+          0,
+        );
+        if ($navbarBurgers.length > 0) {
+          $navbarBurgers.forEach((el) => {
+            el.addEventListener("click", () => {
+              body.classList.toggle("sidebar-open");
+            });
+          });
+        }
+
+        // Dropdown toggle
+        document.querySelectorAll(".dropdown-trigger").forEach((trigger) => {
+          trigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            const parent = trigger.closest(".has-dropdown");
+            parent.classList.toggle("is-active");
+          });
+        });
+
+        // Modal Logic
+        const portfolioModal = document.getElementById("portfolioModal");
+        const addPortfolioBtn = document.getElementById("addPortfolioBtn");
+        const closeModal = document.getElementById("closeModal");
+        const cancelModal = document.getElementById("cancelModal");
+
+        addPortfolioBtn.addEventListener("click", () => {
+          portfolioModal.classList.add("is-active");
+        });
+
+        const hideModal = () => portfolioModal.classList.remove("is-active");
+        closeModal.addEventListener("click", hideModal);
+        cancelModal.addEventListener("click", hideModal);
+      });
+    </script>
+  </body>
+</html>

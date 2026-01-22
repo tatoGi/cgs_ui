@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - CGS</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <button class="sidebar-toggle" id="toggleSidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a class="navbar-item" href="index.html">
+          <img src="assets/logo/logo.png" alt="CGS Logo" />
+        </a>
+
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          data-target="sidebarMain"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Global Search using Bulma Panel style -->
+      <div class="search-container is-hidden-touch">
+        <div class="panel-block search-panel-block">
+          <p class="control has-icons-left">
+            <input
+              class="input search-input"
+              type="text"
+              placeholder="ძებნა..."
+            />
+            <span class="icon is-left">
+              <i class="fas fa-search"></i>
+            </span>
+          </p>
+        </div>
+        <p class="panel-tabs search-panel-tabs">
+          <a class="is-active">ყველა</a>
+          <a>რეპორტები</a>
+          <a>ფინანსები</a>
+          <a>მომხმარებლები</a>
+          <a>სხვა</a>
+        </p>
+      </div>
+
+      <div class="navbar-end">
+        <!-- Notifications icon -->
+        <div class="navbar-item">
+          <a class="button is-light is-rounded" style="position: relative">
+            <span class="icon">
+              <i class="fas fa-bell"></i>
+            </span>
+            <span class="notification-badge">3</span>
+          </a>
+        </div>
+
+        <!-- User Dropdown -->
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link is-arrowless">
+            <div class="user-avatar">T</div>
+            <span class="is-hidden-touch">Tato G.</span>
+          </a>
+
+          <div class="navbar-dropdown is-right">
+            <a class="navbar-item" href="#">
+              <i class="fas fa-user-circle"></i> პროფილი
+            </a>
+            <a class="navbar-item" href="#">
+              <i class="fas fa-exchange-alt"></i> წაშლა/ცვლილების მოთხოვნა
+              <span
+                class="tag is-info is-light is-rounded ml-2"
+                style="font-size: 0.7rem"
+                >ახალი</span
+              >
+            </a>
+            <hr class="navbar-divider" />
+            <a class="navbar-item has-text-danger" href="login.html">
+              <i class="fas fa-sign-out-alt"></i> გასვლა
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebarMain">
+      <div class="sidebar-user">
+        <div class="user-avatar">T</div>
+        <div class="user-info">
+          <span class="user-name">Tato G.</span>
+          <span class="user-role">ადმინისტრატორი</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="sidebar-link is-active">
+          <i class="fas fa-home"></i> <span>მთავარი</span>
+        </a>
+        <a href="reporting.html" class="sidebar-link">
+          <i class="fas fa-chart-bar"></i> <span>რეპორტინგი</span>
+        </a>
+        <div class="has-dropdown">
+          <a href="#" class="sidebar-link dropdown-trigger">
+            <i class="fas fa-wallet"></i> <span>ფინანსები</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+          </a>
+          <ul class="sidebar-dropdown">
+            <li>
+              <a href="guarantee_fee.html" class="submenu-link"
+                >გარანტიის საკომისიო</a
+              >
+            </li>
+            <li><a href="#" class="submenu-link">გადასარიცხი გარანტია</a></li>
+            <li><a href="#" class="submenu-link">მისაღები გარანტია</a></li>
+            <li>
+              <a href="accrued_interest.html" class="submenu-link"
+                >დარიცხული სარგებელი</a
+              >
+            </li>
+            <li>
+              <a href="common_funds.html" class="submenu-link"
+                >საერთო სახსრები</a
+              >
+            </li>
+          </ul>
+        </div>
+        <a href="users.html" class="sidebar-link">
+          <i class="fas fa-users-cog"></i> <span>მომხმარებლის მართვა</span>
+        </a>
+        <div class="has-dropdown">
+          <a href="#" class="sidebar-link dropdown-trigger">
+            <i class="fas fa-ellipsis-h"></i> <span>სხვა</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+          </a>
+          <ul class="sidebar-dropdown">
+            <li>
+              <a href="refinancing_rates.html" class="submenu-link"
+                >რეფინანსირების განაკვეთი</a
+              >
+            </li>
+            <li>
+              <a href="qualified_portfolio.html" class="submenu-link"
+                >კვალიფიციური პორტფელი</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="container is-fluid">
+        <!-- Premium Filtering Card -->
+        <div class="filter-card">
+          <div class="filter-header">
+            <div class="filter-title">
+              <i class="fas fa-sliders-h"></i> მონაცემების ფილტრაცია
+            </div>
+            <button
+              class="button is-ghost is-small has-text-grey"
+              id="collapseFilter"
+            >
+              <i class="fas fa-chevron-up collapse-icon"></i>
+            </button>
+          </div>
+
+          <div class="filter-body">
+            <div class="columns is-multiline">
+              <!-- Basic Info Section -->
+              <div class="column is-12">
+                <span class="filter-section-label">ძირითადი ინფორმაცია</span>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">კომპონენტი</label>
+                  <div class="control">
+                    <div class="select">
+                      <select>
+                        <option value="">აირჩიეთ</option>
+                        <option value="2">საგარანტიო რესტრუქტურიზაცია</option>
+                        <option value="3">უნივერსალური პროგრამა</option>
+                        <option value="4">შეღავათიანი აგროკრედიტი</option>
+                        <option value="1">საგარანტიო კომპონენტი</option>
+                        <option value="5">
+                          მიკრომეწარმეობის ხელშეწყობის პროგრამის გარანტია
+                        </option>
+                        <option value="6">
+                          მიკრომეწარმეობის ხელშეწყობის პროგრამის გარანტია და
+                          სუბსიდირება
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">ბანკი/მისო</label>
+                  <div class="control">
+                    <div class="select">
+                      <select>
+                        <option value="">აირჩიეთ</option>
+                        <option value="1">საქართველოს ბანკი</option>
+                        <option value="2">პროკრედიტ ბანკი</option>
+                        <option value="3">ვითიბი ბანკი</option>
+                        <option value="4">ლიბერთი ბანკი</option>
+                        <option value="7">ხალიკ ბანკი</option>
+                        <option value="8">ბანკი ქართუ</option>
+                        <option value="10">თიბისი ბანკი</option>
+                        <option value="12">ბაზის ბანკი</option>
+                        <option value="13">პაშა ბანკი</option>
+                        <option value="17">ტერა ბანკი</option>
+                        <option value="18">სილქ როუდ ბანკი</option>
+                        <option value="19">ზირაათ ბანკი</option>
+                        <option value="20">იშ ბანკი</option>
+                        <option value="21">ფინკა ბანკი</option>
+                        <option value="22">კრედო ბანკი</option>
+                        <option value="23">ქართული კრედიტი</option>
+                        <option value="24">ალფა ექსპრესი</option>
+                        <option value="25">მისო ინტელექსპრესი</option>
+                        <option value="26">რიკო ექსპრესი</option>
+                        <option value="27">კრისტალი</option>
+                        <option value="28">ფინაგრო</option>
+                        <option value="29">ლაზიკა კაპიტალი</option>
+                        <option value="30">კრედიტსერვისი+</option>
+                        <option value="31">მონეტა ექსპრეს ჯორჯია</option>
+                        <option value="32">თბილმიკროკრედიტი</option>
+                        <option value="33">გლობალ კრედიტი</option>
+                        <option value="34">იზიკრედ ჯორჯია</option>
+                        <option value="35">ჯორჯიან კაპიტალი</option>
+                        <option value="36">B კრედიტი</option>
+                        <option value="37">ინვესტ ჯორჯია</option>
+                        <option value="38">სმარტ ფინანსი</option>
+                        <option value="39">სვის კაპიტალი</option>
+                        <option value="40">ნოვა კრედიტი</option>
+                        <option value="41">ლიდერ კრედიტი</option>
+                        <option value="42">ჯი აი სი</option>
+                        <option value="43">კრედიტორი</option>
+                        <option value="44">გირო კრედიტი</option>
+                        <option value="45">უნივერს კრედიტი</option>
+                        <option value="46">კონტინენტალ სიტი კრედიტი</option>
+                        <option value="47">კრედექსი</option>
+                        <option value="48">კაპიტალ ექსპრესი</option>
+                        <option value="49">მიკრო ბიზნეს კაპიტალი</option>
+                        <option value="50">PIAZZA CAPITAL</option>
+                        <option value="51">ჯორჯიან ინტერნეიშენალ მისო</option>
+                        <option value="52">MJC</option>
+                        <option value="53">ევრო კრედიტი</option>
+                        <option value="54">ფინ კრედიტი</option>
+                        <option value="55">მაიკროფინი</option>
+                        <option value="56">ბერმელი</option>
+                        <option value="57">ცენტრალი</option>
+                        <option value="58">კროს კრედიტი</option>
+                        <option value="59">ექსპრეს კაპიტალ+</option>
+                        <option value="60">ფემილი კრედიტი</option>
+                        <option value="61">ლენდაფ</option>
+                        <option value="62">ქრიმ ფინანს ჯეორჯია</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">მიზნობრიობა</label>
+                  <div class="control">
+                    <div class="select">
+                      <select>
+                        <option value="">აირჩიეთ</option>
+                        <option value="1">საბრუნავი საშუალება</option>
+                        <option value="2">ძირითადი საშუალება</option>
+                        <option value="3">შერეული</option>
+                        <option value="4">საოპერაციო ხარჯები</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">სტატუსი</label>
+                  <div class="control">
+                    <div class="select">
+                      <select>
+                        <option value="">აირჩიეთ</option>
+                        <option value="1">ახალი</option>
+                        <option value="5">
+                          პროგრამის ფარგლებში გაცემული სესხის რეფინანსირება
+                        </option>
+                        <option value="6">სესხის-ჩახურვა</option>
+                        <option value="7">
+                          სესხი გავიდა საგარანტიო მექანიზმიდან
+                        </option>
+                        <option value="8">გაუქმებული</option>
+                        <option value="2">რესტრუქტურიზებული</option>
+                        <option value="3">რესტრუქტურიზებული</option>
+                        <option value="4">ჩაიხურა რეფინანსირებით</option>
+                        <option value="9">გადეფოლტებული</option>
+                        <option value="10">სესხის ჩახსნა</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">პ/ნ ან ს/კ</label>
+                  <div class="control">
+                    <input
+                      class="input"
+                      type="text"
+                      placeholder="შეიყვანეთ კოდი"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">სესხის აიდი</label>
+                  <div class="control">
+                    <input
+                      class="input"
+                      type="text"
+                      placeholder="შეიყვანეთ აიდი"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Date & Type Section -->
+              <div class="column is-12 mt-4">
+                <span class="filter-section-label">თარიღი და ტიპი</span>
+              </div>
+
+              <div class="column is-3">
+                <div class="field">
+                  <label class="label">თარიღის ტიპი</label>
+                  <div class="control">
+                    <div class="date-type-selector">
+                      <label class="radio">
+                        <input type="radio" name="date_filter" checked />
+                        დამტკიცების
+                      </label>
+                      <label class="radio">
+                        <input type="radio" name="date_filter" />
+                        გაცემის
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">თარიღი (დან)</label>
+                  <div class="control">
+                    <input class="input" type="date" value="2025-01-22" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-2">
+                <div class="field">
+                  <label class="label">თარიღი (მდე)</label>
+                  <div class="control">
+                    <input class="input" type="date" value="2026-01-22" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-5">
+                <div class="field">
+                  <label class="label">სესხის ტიპი</label>
+                  <div class="control">
+                    <div class="select">
+                      <select>
+                        <option>საკრედიტო</option>
+                        <option>საკრედიტო ხაზი</option>
+                        <option>ოვერდრაფტი</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Parameters Section -->
+              <div class="column is-12 mt-4">
+                <span class="filter-section-label">მოსანიშნი პარამეტრები</span>
+                <div class="keyword-input-wrapper">
+                  <div class="control has-icons-right">
+                    <input
+                      class="input"
+                      type="text"
+                      id="parameterSearch"
+                      placeholder="ჩაწერეთ პარამეტრი და დააჭირეთ Enter-ს..."
+                    />
+                    <span class="icon is-right">
+                      <i class="fas fa-plus"></i>
+                    </span>
+                  </div>
+                  <div class="keywords-container" id="keywordsList">
+                    <!-- Keywords will be added here -->
+                    <div class="keyword-tag">
+                      კომპონენტი <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      სესხის აიდი <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      სრული სახელი <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      პ/ნ ან ს/კ <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      დამტკიცებული თანხა
+                      <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      ვალუტა <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      გარანტიის პროცენტი
+                      <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      დადასტურების თარიღი
+                      <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      ბანკი <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      დადასტურების სტატუსი
+                      <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                    <div class="keyword-tag">
+                      საჭიროა დადასტურება
+                      <i class="fas fa-times delete-keyword"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-actions">
+              <button class="button btn-reset">
+                <i class="fas fa-trash-alt mr-2"></i> გასუფთავება
+              </button>
+              <button class="button btn-search">
+                <i class="fas fa-filter mr-2"></i> გაფილტვრა
+              </button>
+            </div>
+          </div>
+          <!-- End of filter-body -->
+        </div>
+        <!-- Data Table Card -->
+        <div class="table-container-card">
+          <div class="table-header">
+            <div class="table-title">
+              სესხების სია
+              <span class="tag is-info is-light ml-3">145 ჩანაწერი</span>
+            </div>
+            <div class="buttons">
+              <button class="button is-small is-light">
+                <i class="fas fa-download mr-2"></i> ექსპორტი
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll-wrapper">
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>უნიკალური ID</th>
+                  <th>კომპონენტი</th>
+                  <th>სტატუსი</th>
+                  <th>სესხის აიდი</th>
+                  <th>სრული სახელი</th>
+                  <th>პ/ნ ან ს/კ</th>
+                  <th>დამტკიცებული თანხა</th>
+                  <th>ვალუტა</th>
+                  <th>გარანტიის პროცენტი</th>
+                  <th>დადასტურების თარიღი</th>
+                  <th>ბანკი</th>
+                  <th>დადასტურების სტატუსი</th>
+                  <th>საჭიროა დადასტურება</th>
+                  <th>რეგისტრაციის თარიღი</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Row 1 -->
+                <tr>
+                  <td>
+                    <i class="fas fa-globe-europe has-text-info mr-2"></i
+                    ><strong>2478</strong>
+                  </td>
+                  <td>1</td>
+                  <td>10</td>
+                  <td>88352</td>
+                  <td>შპს "ალფა"</td>
+                  <td>405232588</td>
+                  <td>110,000.00</td>
+                  <td>GEL</td>
+                  <td>12%</td>
+                  <td>---</td>
+                  <td>თიბისი ბანკი</td>
+                  <td>
+                    <span class="status-tag status-pending">მოლოდინში</span>
+                  </td>
+                  <td><span class="has-text-danger">1 თვით ადრე</span></td>
+                  <td>2024-01-12 14:24:12</td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                  <td>
+                    <i class="fas fa-globe-europe has-text-info mr-2"></i
+                    ><strong>2474</strong>
+                  </td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>11722213</td>
+                  <td>შპს "ბეტა ჯგუფი"</td>
+                  <td>404900022</td>
+                  <td>56,000.00</td>
+                  <td>GEL</td>
+                  <td>0.1%</td>
+                  <td>2024-01-14</td>
+                  <td>საქართველოს ბანკი</td>
+                  <td>
+                    <span class="status-tag status-approved"
+                      ><i class="fas fa-check"></i> დადასტურებული</span
+                    >
+                  </td>
+                  <td><span class="has-text-success">✔ გადამოწმებული</span></td>
+                  <td>2024-01-13 17:45:01</td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                  <td><strong>#2472</strong></td>
+                  <td>2</td>
+                  <td>1</td>
+                  <td>11722212</td>
+                  <td>შპს "გამა"</td>
+                  <td>204522331</td>
+                  <td>85,000.00</td>
+                  <td>GEL</td>
+                  <td>11%</td>
+                  <td>2023-12-28</td>
+                  <td>ტერაბანკი</td>
+                  <td>
+                    <span class="status-tag status-rejected"
+                      ><i class="fas fa-times-circle"></i> უარყოფილი</span
+                    >
+                  </td>
+                  <td>---</td>
+                  <td>2023-12-28 10:52:53</td>
+                </tr>
+                <!-- Row 4 -->
+                <tr>
+                  <td><strong>#2470</strong></td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>99382</td>
+                  <td>გიორგი გიორგაძე</td>
+                  <td>01024055231</td>
+                  <td>15,000.00</td>
+                  <td>GEL</td>
+                  <td>18%</td>
+                  <td>2024-01-15</td>
+                  <td>კრედო ბანკი</td>
+                  <td>
+                    <span class="status-tag status-approved"
+                      ><i class="fas fa-check-circle"></i> დადასტურებული</span
+                    >
+                  </td>
+                  <td><span class="has-text-success">✔ გადამოწმებული</span></td>
+                  <td>2024-01-15 09:12:12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-container">
+            <nav
+              class="pagination is-rounded"
+              role="navigation"
+              aria-label="pagination"
+            >
+              <a class="pagination-previous"
+                ><i class="fas fa-chevron-left"></i
+              ></a>
+              <a class="pagination-next"
+                ><i class="fas fa-chevron-right"></i
+              ></a>
+              <ul class="pagination-list">
+                <li>
+                  <a
+                    class="pagination-link is-current"
+                    aria-label="Page 1"
+                    aria-current="page"
+                    >1</a
+                  >
+                </li>
+                <li>
+                  <a class="pagination-link" aria-label="Goto page 2">2</a>
+                </li>
+                <li>
+                  <a class="pagination-link" aria-label="Goto page 3">3</a>
+                </li>
+                <li><span class="pagination-ellipsis">&hellip;</span></li>
+                <li>
+                  <a class="pagination-link" aria-label="Goto page 15">15</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggleSidebar = document.getElementById("toggleSidebar");
+        const collapseFilter = document.getElementById("collapseFilter");
+        const filterCard = document.querySelector(".filter-card");
+        const body = document.body;
+
+        // Sidebar toggle functionality
+        toggleSidebar.addEventListener("click", () => {
+          if (window.innerWidth <= 1024) {
+            body.classList.toggle("sidebar-open");
+          } else {
+            body.classList.toggle("sidebar-collapsed");
+          }
+        });
+
+        // Dropdown toggle functionality
+        document.querySelectorAll(".dropdown-trigger").forEach((trigger) => {
+          trigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            const parent = trigger.closest(".has-dropdown");
+            parent.classList.toggle("is-active");
+          });
+        });
+
+        // Burger menu toggle to open sidebar on mobile
+        const $navbarBurgers = Array.prototype.slice.call(
+          document.querySelectorAll(".navbar-burger"),
+          0,
+        );
+        if ($navbarBurgers.length > 0) {
+          $navbarBurgers.forEach((el) => {
+            el.addEventListener("click", () => {
+              body.classList.toggle("sidebar-open");
+            });
+          });
+        }
+
+        // Keyword/Tag functionality for parameters
+        const parameterSearch = document.getElementById("parameterSearch");
+        const keywordsList = document.getElementById("keywordsList");
+
+        parameterSearch.addEventListener("keypress", (e) => {
+          if (e.key === "Enter" && parameterSearch.value.trim() !== "") {
+            addKeyword(parameterSearch.value.trim());
+            parameterSearch.value = "";
+          }
+        });
+
+        function addKeyword(text) {
+          const tag = document.createElement("div");
+          tag.className = "keyword-tag";
+          tag.innerHTML = `${text} <i class="fas fa-times delete-keyword"></i>`;
+
+          tag.querySelector(".delete-keyword").addEventListener("click", () => {
+            tag.remove();
+          });
+
+          keywordsList.appendChild(tag);
+        }
+
+        // Initial keyword functionality
+        document.querySelectorAll(".delete-keyword").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.target.closest(".keyword-tag").remove();
+          });
+        });
+
+        collapseFilter.addEventListener("click", () => {
+          filterCard.classList.toggle("is-collapsed");
+        });
+
+        // Date input show picker on click
+        document.querySelectorAll('input[type="date"]').forEach((input) => {
+          input.addEventListener("click", () => {
+            try {
+              input.showPicker();
+            } catch (e) {
+              // Fallback for older browsers
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

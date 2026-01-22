@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>საერთო სახსრები - CGS Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .budget-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        margin-bottom: 2rem;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .budget-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+      }
+
+      .breadcrumb-custom {
+        font-size: 0.9rem;
+        color: #adb5bd;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+      }
+
+      .breadcrumb-custom span {
+        color: #495057;
+        font-weight: 700;
+      }
+
+      .budget-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px dashed #e9ecef;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: #adb5bd;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+
+      .stat-value {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2d3436;
+      }
+
+      .stat-value.as-available {
+        color: #00b894;
+      }
+
+      .stat-value.as-issued {
+        color: #0984e3;
+      }
+
+      .amount-input-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .input-symbol {
+        font-weight: 800;
+        font-size: 1.2rem;
+        width: 25px;
+        text-align: center;
+      }
+
+      .input-symbol.plus {
+        color: #00b894;
+      }
+      .input-symbol.minus {
+        color: #d63031;
+      }
+
+      .btn-update {
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        height: 2.8rem !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <button class="sidebar-toggle" id="toggleSidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a class="navbar-item" href="index.html">
+          <img src="assets/logo/logo.png" alt="CGS Logo" />
+        </a>
+
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          data-target="sidebarMain"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div class="search-container is-hidden-touch">
+        <div class="panel-block search-panel-block">
+          <p class="control has-icons-left">
+            <input
+              class="input search-input"
+              type="text"
+              placeholder="ძებნა..."
+            />
+            <span class="icon is-left">
+              <i class="fas fa-search"></i>
+            </span>
+          </p>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebarMain">
+      <div class="sidebar-user">
+        <div class="user-avatar">T</div>
+        <div class="user-info">
+          <span class="user-name">Tato G.</span>
+          <span class="user-role">ადმინისტრატორი</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="index.html" class="sidebar-link">
+          <i class="fas fa-home"></i> <span>მთავარი</span>
+        </a>
+        <a href="reporting.html" class="sidebar-link">
+          <i class="fas fa-chart-bar"></i> <span>რეპორტინგი</span>
+        </a>
+        <div class="has-dropdown is-active">
+          <a href="#" class="sidebar-link dropdown-trigger">
+            <i class="fas fa-wallet"></i> <span>ფინანსები</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+          </a>
+          <ul class="sidebar-dropdown">
+            <li>
+              <a href="guarantee_fee.html" class="submenu-link"
+                >გარანტიის საკომისიო</a
+              >
+            </li>
+            <li><a href="#" class="submenu-link">გადასარიცხი გარანტია</a></li>
+            <li><a href="#" class="submenu-link">მისაღები გარანტია</a></li>
+            <li>
+              <a href="accrued_interest.html" class="submenu-link"
+                >დარიცხული სარგებელი</a
+              >
+            </li>
+            <li>
+              <a
+                href="common_funds.html"
+                class="submenu-link"
+                style="color: var(--primary-color); font-weight: 700"
+                >საერთო სახსრები</a
+              >
+            </li>
+          </ul>
+        </div>
+        <a href="users.html" class="sidebar-link">
+          <i class="fas fa-users-cog"></i> <span>მომხმარებლის მართვა</span>
+        </a>
+        <div class="has-dropdown">
+          <a href="#" class="sidebar-link dropdown-trigger">
+            <i class="fas fa-ellipsis-h"></i> <span>სხვა</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+          </a>
+          <ul class="sidebar-dropdown">
+            <li>
+              <a href="refinancing_rates.html" class="submenu-link"
+                >რეფინანსირების განაკვეთი</a
+              >
+            </li>
+            <li>
+              <a href="qualified_portfolio.html" class="submenu-link"
+                >კვალიფიციური პორტფელი</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="container is-fluid">
+        <div class="breadcrumb-custom">
+          ფინანსები > <span>საერთო სახსრები</span>
+        </div>
+
+        <div class="columns is-multiline">
+          <!-- State Funds -->
+          <div class="column is-12">
+            <div class="budget-card">
+              <h3 class="title is-5 mb-5">
+                <i class="fas fa-landmark mr-3 has-text-primary"></i> საერთო
+                სახსრები სახელმწიფო
+              </h3>
+
+              <form>
+                <div class="columns is-vcentered">
+                  <div class="column is-3">
+                    <div class="field">
+                      <label class="label">დამატება</label>
+                      <div class="amount-input-group">
+                        <span class="input-symbol plus">+</span>
+                        <input
+                          class="input"
+                          type="number"
+                          placeholder="თანხა"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="column is-3">
+                    <div class="field">
+                      <label class="label">გამოკლება</label>
+                      <div class="amount-input-group">
+                        <span class="input-symbol minus">-</span>
+                        <input
+                          class="input"
+                          type="number"
+                          placeholder="თანხა"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="column is-3">
+                    <label class="label">&nbsp;</label>
+                    <button
+                      type="button"
+                      class="button is-success is-fullwidth btn-update"
+                    >
+                      განახლება
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="budget-stats">
+                <div class="stat-item">
+                  <div class="stat-label">საერთო სახსრები</div>
+                  <div class="stat-value">133,820,500 ₾</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label">გაცემული თანხა</div>
+                  <div class="stat-value as-issued">5,721 ₾</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label">ასათვისებელი თანხა</div>
+                  <div class="stat-value as-available">133,814,779 ₾</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- World Bank Funds -->
+          <div class="column is-12">
+            <div class="budget-card">
+              <h3 class="title is-5 mb-5">
+                <i class="fas fa-globe mr-3 has-text-info"></i> საერთო სახსრები
+                მსოფლიო ბანკი
+              </h3>
+
+              <form>
+                <div class="columns is-vcentered">
+                  <div class="column is-3">
+                    <div class="field">
+                      <label class="label">დამატება</label>
+                      <div class="amount-input-group">
+                        <span class="input-symbol plus">+</span>
+                        <input
+                          class="input"
+                          type="number"
+                          placeholder="თანხა"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="column is-3">
+                    <div class="field">
+                      <label class="label">გამოკლება</label>
+                      <div class="amount-input-group">
+                        <span class="input-symbol minus">-</span>
+                        <input
+                          class="input"
+                          type="number"
+                          placeholder="თანხა"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="column is-3">
+                    <label class="label">&nbsp;</label>
+                    <button
+                      type="button"
+                      class="button is-success is-fullwidth btn-update"
+                    >
+                      განახლება
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="budget-stats">
+                <div class="stat-item">
+                  <div class="stat-label">საერთო სახსრები</div>
+                  <div class="stat-value">15,000,000 ₾</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label">გაცემული თანხა</div>
+                  <div class="stat-value as-issued">0 ₾</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label">ასათვისებელი თანხა</div>
+                  <div class="stat-value as-available">15,000,000 ₾</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggleSidebar = document.getElementById("toggleSidebar");
+        const body = document.body;
+
+        toggleSidebar.addEventListener("click", () => {
+          if (window.innerWidth <= 1024) {
+            body.classList.toggle("sidebar-open");
+          } else {
+            body.classList.toggle("sidebar-collapsed");
+          }
+        });
+
+        // Burger menu toggle
+        const $navbarBurgers = Array.prototype.slice.call(
+          document.querySelectorAll(".navbar-burger"),
+          0,
+        );
+        if ($navbarBurgers.length > 0) {
+          $navbarBurgers.forEach((el) => {
+            el.addEventListener("click", () => {
+              body.classList.toggle("sidebar-open");
+            });
+          });
+        }
+
+        // Dropdown toggle functionality
+        document.querySelectorAll(".dropdown-trigger").forEach((trigger) => {
+          trigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            const parent = trigger.closest(".has-dropdown");
+            parent.classList.toggle("is-active");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
