@@ -521,7 +521,7 @@
               </thead>
               <tbody>
                 <!-- Row 1 -->
-                <tr>
+                <tr data-loan-id="88352">
                   <td>
                     <i class="fas fa-globe-europe has-text-info mr-2"></i
                     ><strong>2478</strong>
@@ -543,7 +543,7 @@
                   <td>2024-01-12 14:24:12</td>
                 </tr>
                 <!-- Row 2 -->
-                <tr>
+                <tr data-loan-id="11722213">
                   <td>
                     <i class="fas fa-globe-europe has-text-info mr-2"></i
                     ><strong>2474</strong>
@@ -567,7 +567,7 @@
                   <td>2024-01-13 17:45:01</td>
                 </tr>
                 <!-- Row 3 -->
-                <tr>
+                <tr data-loan-id="11722212">
                   <td><strong>#2472</strong></td>
                   <td>2</td>
                   <td>1</td>
@@ -588,7 +588,7 @@
                   <td>2023-12-28 10:52:53</td>
                 </tr>
                 <!-- Row 4 -->
-                <tr>
+                <tr data-loan-id="99382">
                   <td><strong>#2470</strong></td>
                   <td>3</td>
                   <td>5</td>
@@ -651,12 +651,311 @@
       </div>
     </main>
 
+    <!-- Loan Details Modal -->
+    <div id="loanModal" class="modal">
+      <div class="modal-background"></div>
+      <div class="modal-card" style="width: 95%; max-width: 1400px">
+        <header class="modal-card-head">
+          <p class="modal-card-title">
+            <i class="fas fa-file-invoice-dollar has-text-link mr-2"></i>
+            სესხის დეტალები:
+            <span
+              id="modalLoanIdTitle"
+              class="has-text-grey ml-1 font-weight-normal"
+            ></span>
+          </p>
+          <button class="delete" aria-label="close" id="closeModalBtn"></button>
+        </header>
+        <section class="modal-card-body">
+          <div class="columns is-multiline">
+            <!-- Left Column: Loan Info -->
+            <div class="column is-4">
+              <div class="modal-section-card">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-info-circle"></i> სესხის შესახებ ინფორმაცია
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <table class="info-table">
+                    <tr>
+                      <td>ბანკი</td>
+                      <td>პროკრედიტ ბანკი</td>
+                    </tr>
+                    <tr>
+                      <td>კომპონენტი</td>
+                      <td>შეღავათიანი აგროკრედიტი</td>
+                    </tr>
+                    <tr>
+                      <td>სტატუსი</td>
+                      <td>
+                        <span class="tag is-warning is-light"
+                          >სესხის ჩახსნა</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>სესხის აიდი</td>
+                      <td id="modalLoanIdVal">83.852</td>
+                    </tr>
+                    <tr>
+                      <td>მუნიციპალიტეტი</td>
+                      <td>სამტრედია</td>
+                    </tr>
+                    <tr>
+                      <td>რეგიონი</td>
+                      <td>იმერეთი</td>
+                    </tr>
+                    <tr>
+                      <td>სუბსიდირების პროგრამა</td>
+                      <td>მსოფლიო ბანკის დაფინანსება</td>
+                    </tr>
+                    <tr>
+                      <td>მიზნობრიობა</td>
+                      <td>ძირითადი საშუალება</td>
+                    </tr>
+                    <tr>
+                      <td>დამტკიცებული თანხა</td>
+                      <td class="has-text-weight-bold">110,000.00 GEL</td>
+                    </tr>
+                    <tr>
+                      <td>გარანტია</td>
+                      <td>66,000.00 (60.00%)</td>
+                    </tr>
+                    <tr>
+                      <td>საპროცენტო განაკვეთი</td>
+                      <td>14.80%</td>
+                    </tr>
+                    <tr>
+                      <td>დასაქმებულთა რ-ბა</td>
+                      <td>14</td>
+                    </tr>
+                  </table>
+                  <div class="mt-4">
+                    <p class="is-size-7 has-text-grey-light mb-1">
+                      მიზნობრიობა დეტალურად
+                    </p>
+                    <p class="is-size-7 has-text-grey">
+                      კლიენტის საქმიანობას წარმოადგენს დასაწყობება და შენახვა...
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Column: Borrower Info -->
+            <div class="column is-4">
+              <div class="modal-section-card">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-user-tie"></i> მსესხებელი
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <table class="info-table">
+                    <tr>
+                      <td>პ/ნ ან ს/კ</td>
+                      <td>238757074</td>
+                    </tr>
+                    <tr>
+                      <td>სრული სახელი</td>
+                      <td class="has-text-weight-bold">შპს ლუქსი</td>
+                    </tr>
+                    <tr>
+                      <td>ტელეფონი</td>
+                      <td>593738173</td>
+                    </tr>
+                    <tr>
+                      <td>ელ-ფოსტა</td>
+                      <td>samtlux@yahoo.com</td>
+                    </tr>
+                    <tr>
+                      <td>ბრუნვის კატეგორია</td>
+                      <td>III კატეგორია</td>
+                    </tr>
+                    <tr>
+                      <td>იურ. მისამართი</td>
+                      <td>საქართველო, ქ. სამტრედია, თამარ მეფის ქ., N17</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+
+              <div class="modal-section-card mt-4">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-signature"></i> ხელმომწერი
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <table class="info-table">
+                    <tr>
+                      <td>სახელ-გვარი</td>
+                      <td>მამუკა ფოცხვერაშვილი</td>
+                    </tr>
+                    <tr>
+                      <td>პ/ნ</td>
+                      <td>37001029984</td>
+                    </tr>
+                    <tr>
+                      <td>ტელეფონი</td>
+                      <td>593738173</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+
+              <div class="modal-section-card mt-4" id="foundersCard">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-users"></i> დამფუძნებლები
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <table class="custom-table-mini">
+                    <thead>
+                      <tr>
+                        <th>დამფუძნებელი</th>
+                        <th>ს/კ ან პ/ნ</th>
+                        <th>ტელეფონი</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td
+                          colspan="3"
+                          class="has-text-centered has-text-grey-light empty-placeholder"
+                        >
+                          მონაცემები არ არის
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: History & Related -->
+            <div class="column is-4">
+              <div class="modal-section-card">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-history"></i> დადასტურების ისტორია
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <table class="custom-table-mini">
+                    <thead>
+                      <tr>
+                        <th>მომხმარებელი</th>
+                        <th>როლი</th>
+                        <th>დასტური</th>
+                        <th>დრო</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td
+                          colspan="4"
+                          class="has-text-centered has-text-grey-light empty-placeholder"
+                        >
+                          ისტორია ცარიელია
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="modal-section-card mt-4">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-link"></i> დაკავშირებული სესხები
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <table class="custom-table-mini">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>თანხა</th>
+                        <th>ნაშთი</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td
+                          colspan="3"
+                          class="has-text-centered has-text-grey-light empty-placeholder"
+                        >
+                          არ მოიძებნა
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full Width: Schedule -->
+            <div class="column is-12">
+              <div class="modal-section-card">
+                <h3 class="info-grid-title">
+                  <i class="fas fa-calendar-alt"></i> გრაფიკი
+                  <i class="fas fa-chevron-down collapse-chevron"></i>
+                </h3>
+                <div class="card-content-wrapper">
+                  <div class="notification is-light is-info py-2 mb-4">
+                    გარანტიის საკომისიო: 1%
+                  </div>
+                  <div
+                    class="has-text-centered py-6 has-background-light"
+                    style="border-radius: 8px; border: 2px dashed #dbdbdb"
+                  >
+                    <i
+                      class="fas fa-table fa-2x has-text-grey-lighter mb-2"
+                    ></i>
+                    <p class="has-text-grey-light">
+                      გრაფიკის ჩასატვირთად დააჭირეთ აქ
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <div class="modal-footer-status">
+            <span class="has-text-danger has-text-weight-bold">
+              <i class="fas fa-exclamation-circle mr-1"></i> სესხი
+              დაუდასტურებელია
+            </span>
+          </div>
+          <div class="modal-footer-actions">
+            <button class="button is-success">
+              <i class="fas fa-check mr-2"></i> დადასტურება
+            </button>
+            <button class="button is-danger">
+              <i class="fas fa-times mr-2"></i> უარყოფა
+            </button>
+            <button class="button ml-4" id="closeModalBtnFooter">
+              დახურვა
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const toggleSidebar = document.getElementById("toggleSidebar");
         const collapseFilter = document.getElementById("collapseFilter");
         const filterCard = document.querySelector(".filter-card");
         const body = document.body;
+
+        // Modal elements
+        const loanModal = document.getElementById("loanModal");
+        const modalLoanIdTitle = document.getElementById("modalLoanIdTitle");
+        const modalLoanIdVal = document.getElementById("modalLoanIdVal");
+        const closeModalBtns = [
+          document.getElementById("closeModalBtn"),
+          document.getElementById("closeModalBtnFooter"),
+          document.querySelector(".modal-background"),
+        ];
 
         // Sidebar toggle functionality
         toggleSidebar.addEventListener("click", () => {
@@ -689,16 +988,80 @@
           });
         }
 
+        // Table Row Click - Open Modal
+        document.querySelectorAll(".custom-table tbody tr").forEach((row) => {
+          row.addEventListener("click", () => {
+            const loanId =
+              row.getAttribute("data-loan-id") || row.cells[3].innerText;
+            modalLoanIdTitle.innerText = `#${loanId}`;
+            modalLoanIdVal.innerText = loanId;
+            loanModal.classList.add("is-active");
+            document.documentElement.classList.add("is-clipped");
+          });
+        });
+
+        // Close Modal
+        closeModalBtns.forEach((btn) => {
+          if (btn) {
+            btn.addEventListener("click", () => {
+              loanModal.classList.remove("is-active");
+              document.documentElement.classList.remove("is-clipped");
+            });
+          }
+        });
+
+        // Close on ESC
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            loanModal.classList.contains("is-active")
+          ) {
+            loanModal.classList.remove("is-active");
+            document.documentElement.classList.remove("is-clipped");
+          }
+        });
+
+        // Modal Collapsibles
+        document.querySelectorAll(".info-grid-title").forEach((header) => {
+          header.addEventListener("click", () => {
+            const card = header.closest(".modal-section-card");
+            card.classList.toggle("is-collapsed");
+          });
+        });
+
+        // Auto-collapse empty cards
+        function checkEmptyCards() {
+          document.querySelectorAll(".modal-section-card").forEach((card) => {
+            const placeholder = card.querySelector(".empty-placeholder");
+            if (placeholder) {
+              card.classList.add("is-collapsed");
+            }
+          });
+        }
+
+        // Run on modal open
+        const originalRowClick = document.querySelectorAll(
+          ".custom-table tbody tr",
+        );
+        originalRowClick.forEach((row) => {
+          row.addEventListener("click", () => {
+            // ... previous logic is already there, just adding a call
+            setTimeout(checkEmptyCards, 50);
+          });
+        });
+
         // Keyword/Tag functionality for parameters
         const parameterSearch = document.getElementById("parameterSearch");
         const keywordsList = document.getElementById("keywordsList");
 
-        parameterSearch.addEventListener("keypress", (e) => {
-          if (e.key === "Enter" && parameterSearch.value.trim() !== "") {
-            addKeyword(parameterSearch.value.trim());
-            parameterSearch.value = "";
-          }
-        });
+        if (parameterSearch) {
+          parameterSearch.addEventListener("keypress", (e) => {
+            if (e.key === "Enter" && parameterSearch.value.trim() !== "") {
+              addKeyword(parameterSearch.value.trim());
+              parameterSearch.value = "";
+            }
+          });
+        }
 
         function addKeyword(text) {
           const tag = document.createElement("div");
@@ -719,9 +1082,11 @@
           });
         });
 
-        collapseFilter.addEventListener("click", () => {
-          filterCard.classList.toggle("is-collapsed");
-        });
+        if (collapseFilter) {
+          collapseFilter.addEventListener("click", () => {
+            filterCard.classList.toggle("is-collapsed");
+          });
+        }
 
         // Date input show picker on click
         document.querySelectorAll('input[type="date"]').forEach((input) => {

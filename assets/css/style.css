@@ -691,3 +691,141 @@ body.sidebar-collapsed .main-content {
         transform: translateX(0);
     }
 }
+
+/* Modal Premium Styles */
+.modal {
+    z-index: 2000;
+}
+
+.modal-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    margin-top: 130px; /* Offset for fixed header (110px + some spacing) */
+    max-height: calc(100vh - 150px) !important;
+}
+
+.modal-card-head {
+    background-color: white;
+    border-bottom: 1px solid #f1f3f5;
+    padding: 1.5rem 2rem;
+}
+
+.modal-card-title {
+    font-weight: 700;
+    color: #1a1b1e;
+}
+
+.modal-card-body {
+    padding: 2rem;
+    background-color: #fbfcfe;
+}
+
+.info-grid-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    background: #fcfcfd;
+    transition: background 0.2s;
+}
+
+.info-grid-title:hover {
+    background: #f5f7f9;
+}
+
+.info-grid-title i:first-child {
+    margin-right: 10px;
+}
+
+.info-grid-title .collapse-chevron {
+    margin-left: auto;
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+    color: #adb5bd;
+}
+
+.modal-section-card.is-collapsed .collapse-chevron {
+    transform: rotate(-90deg);
+}
+
+.modal-section-card.is-collapsed .card-content-wrapper {
+    display: none;
+}
+
+.modal-section-card {
+    background: white;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    margin-bottom: 1.5rem;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.card-content-wrapper {
+    padding: 1.25rem;
+}
+
+.info-table {
+    width: 100%;
+}
+
+.info-table td {
+    padding: 0.6rem 0;
+    font-size: 0.85rem;
+}
+
+.info-table td:first-child {
+    color: #868e96;
+    font-weight: 500;
+    width: 45%;
+}
+
+.info-table td:last-child {
+    color: #2d3436;
+    font-weight: 600;
+    text-align: right;
+}
+
+.modal-card-foot {
+    background-color: white;
+    border-top: 1px solid #f1f3f5;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-footer-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.custom-table-mini {
+    width: 100%;
+    font-size: 0.8rem;
+}
+
+.custom-table-mini th {
+    color: #adb5bd;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.5rem;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.custom-table-mini td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.custom-table tr {
+    cursor: pointer;
+}
